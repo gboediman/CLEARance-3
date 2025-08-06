@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clearance 2026</title>
+    <style>
+        /* Custom Colors */
+        :root {
+            --dark-blue-primary: #0A192F;
+            --dark-blue-secondary: #1A345C;
+            --dark-blue-border: #2A4B7D;
+            --accent-yellow: #dfac20;
+            --accent-yellow-hover: #bbae1c; /* Slightly lighter yellow for hover */
+            --text-white: #FFFFFF;
+
+            /* Indicator Colors (UNCHANGED as per request) */
+            --indicator-red: #f44336;
+            --indicator-red-hover: #c0392b; /* Darker red for hover */
+            --indicator-orange: #ff9800;
+            --indicator-green: #055749; /* Dark green for complete status */
+        }
+
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: 'Inter', sans-serif; /* Using Inter font as per instructions */
+            background-color: var(--dark-blue-primary); /* Solid dark blue background */
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to top for better content flow */
+            color: var(--text-white); /* Default text color for body */
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            width: 100%; /* Fluid width */
+            margin: 0 auto;
+            background: var(--dark-blue-secondary); /* Lighter dark blue for container */
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3); /* Slightly darker shadow for dark theme */
+            overflow: hidden;
+            padding-bottom: 20px; /* Added padding at the bottom */
+        }
+
+        /* Header Styling */
+        .header {
+            background: linear-gradient(135deg, var(--dark-blue-primary) 0%, var(--dark-blue-secondary) 100%); /* Gradient using dark blues */
+            color: var(--text-white);
+            padding: 30px 40px; /* Keep padding */
+            position: relative; /* Crucial for absolute positioning of children */
+            border-radius: 15px 15px 0 0; /* Rounded top corners */
+            display: flex; /* Use flexbox for alignment */
+            align-items: center; /* Vertically align items */
+            justify-content: flex-start; /* Align logo to the start of the flex container */
+            height: 150px; /* Give a fixed height to the header for vertical centering of absolute elements */
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Darker text shadow */
+            
+            /* Centering h1 absolutely */
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%); /* Center based on its own size */
+            margin: 0; /* Remove default margins */
+            white-space: nowrap; /* Prevent text wrapping */
+            z-index: 1; /* Ensure it's above other elements if they overlap */
+        }
+
+        .header img {
+            max-width: 80px; /* Adjust image size */
+            height: auto;
+            border-radius: 8px; /* Slightly rounded corners for the image */
+            
+            /* Position logo in the middle of the left space */
+            position: absolute;
+            left: 40px; /* Matches header padding-left */
+            top: 50%;
+            transform: translateY(-50%); /* Vertically center */
+            z-index: 2; /* Ensure logo is above the title if they overlap */
+        }
+
+        .page-info {
+            font-size: 1.2em;
+            opacity: 0.9;
+            
+            /* Keep it absolutely positioned relative to header */
+            position: absolute;
+            bottom: 15px; /* Adjust position */
+            left: 50%;
+            transform: translateX(-50%); /* Center horizontally */
+            text-align: center; /* Ensure text is centered */
+            width: auto; /* Let content define width */
+            z-index: 1; /* Ensure it's above other elements if they overlap */
+        }
+
+        /* Erase Button */
+        .erase-button {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: var(--indicator-red); /* UNCHANGED */
+            color: var(--text-white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3); /* Darker shadow */
+            z-index: 3; /* Ensure button is on top */
+        }
+
+        .erase-button:hover {
+            background: var(--indicator-red-hover); /* UNCHANGED */
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4); /* Darker shadow */
+        }
+
+        /* Subjects Container (Grid Layout) */
+        .subjects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Adjusted minmax for better responsiveness */
+            gap: 30px;
+            padding: 40px;
+        }
+
+        /* Subject Box */
+        .subject-box {
+            background: var(--dark-blue-primary); /* Deep dark blue */
+            border: 3px solid var(--dark-blue-border); /* Border for deep dark blue */
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2); /* Darker shadow */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .subject-box.partial {
+            background: var(--dark-blue-secondary); /* Lighter dark blue */
+            border-color: var(--accent-yellow); /* Yellow border */
+        }
+
+        .subject-box.complete {
+            background: var(--indicator-green); /* Changed to dark green */
+            border-color: var(--indicator-green); /* Changed to dark green */
+        }
+
+        /* Subject Header */
+        .subject-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.2); /* Lighter border for dark theme */
+        }
+
+        .subject-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--accent-yellow); /* Yellow title */
+            text-transform: uppercase;
+        }
+
+        .subject-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--indicator-red); /* UNCHANGED */
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); /* Darker shadow */
+        }
+
+        .subject-indicator.partial {
+            background: var(--indicator-orange); /* UNCHANGED */
+        }
+
+        .subject-indicator.complete {
+            background: var(--indicator-green); /* UNCHANGED */
+        }
+
+        /* Teachers List */
+        .teachers-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex-grow: 1; /* Allows list to take available space */
+        }
+
+        /* Teacher Item */
+        .teacher-item {
+            background: var(--dark-blue-primary); /* Deep dark blue */
+            border: 2px solid var(--dark-blue-border); /* Border for deep dark blue */
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2); /* Darker shadow */
+        }
+
+        .teacher-item.complete {
+            background: var(--indicator-green); /* Changed to dark green */
+            border-color: var(--indicator-green); /* Changed to dark green */
+        }
+
+        .teacher-name {
+            font-weight: bold;
+            color: var(--text-white); /* White text */
+        }
+
+        /* Enter Button */
+        .enter-btn {
+            background: var(--accent-yellow); /* Yellow button */
+            color: var(--dark-blue-primary); /* Dark blue text on yellow */
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .enter-btn:hover {
+            background: var(--accent-yellow-hover); /* Lighter yellow on hover */
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Modal Base Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7); /* Darker overlay */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px; /* Added padding for smaller screens */
+        }
+
+        .modal-content {
+            background-color: var(--dark-blue-secondary); /* Lighter dark blue for modal content */
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%; /* Fluid width */
+            max-width: 600px;
+            max-height: 90vh; /* Increased max-height */
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4); /* Darker shadow */
+            position: relative; /* For close button positioning */
+            color: var(--text-white); /* Default text color for modal */
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--dark-blue-border); /* Border using dark blue variant */
+        }
+
+        .modal-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--accent-yellow); /* Yellow title */
+        }
+
+        /* Close Button */
+        .close-btn {
+            background: var(--indicator-red); /* UNCHANGED */
+            color: var(--text-white);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .close-btn:hover {
+            background: var(--indicator-red-hover); /* UNCHANGED */
+            transform: scale(1.1);
+        }
+
+        /* Submission Sections */
+        .submission-section, .codes-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--dark-blue-primary); /* Deep dark blue for sections */
+            border-radius: 10px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2); /* Darker inset shadow */
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--accent-yellow); /* Yellow title */
+            margin-bottom: 15px;
+            border-bottom: 1px dashed var(--dark-blue-border); /* Border using dark blue variant */
+            padding-bottom: 5px;
+        }
+
+        /* File and Code Rows */
+        .file-row, .code-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+        }
+
+        .file-label, .code-label {
+            min-width: 120px; /* Adjusted for better alignment */
+            font-weight: bold;
+            color: var(--text-white); /* White text */
+        }
+
+        .file-input, .code-input {
+            flex: 1;
+            padding: 8px; /* Slightly smaller padding */
+            border: 1px solid var(--dark-blue-border); /* Border using dark blue variant */
+            border-radius: 6px; /* Slightly less rounded corners */
+            font-size: 0.9em; /* Smaller font size */
+            min-width: 120px; /* Adjusted min-width */
+            background-color: var(--dark-blue-primary); /* Deep dark blue for input background */
+            color: var(--text-white); /* White text for input */
+        }
+
+        /* Submit File Button */
+        .submit-file-btn {
+            background: var(--accent-yellow); /* Yellow button */
+            color: var(--dark-blue-primary); /* Dark blue text on yellow */
+            border: none;
+            padding: 6px 10px; /* Smaller padding */
+            border-radius: 4px; /* Smaller border-radius */
+            cursor: pointer;
+            font-size: 0.85em; /* Smaller font size */
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .submit-file-btn:hover {
+            background: var(--accent-yellow-hover); /* Lighter yellow on hover */
+            transform: translateY(-2px);
+        }
+
+        /* File Indicator */
+        .file-indicator {
+            width: 12px; /* Smaller size */
+            height: 12px; /* Smaller size */
+            border-radius: 50%;
+            background: var(--indicator-red); /* UNCHANGED */
+            margin-left: 5px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .file-indicator.uploaded {
+            background: var(--indicator-green); /* UNCHANGED */
+        }
+
+        /* Preview Button */
+        .preview-btn {
+            background: var(--accent-yellow); /* Yellow button */
+            color: var(--dark-blue-primary); /* Dark blue text on yellow */
+            border: none;
+            padding: 6px 10px; /* Smaller padding */
+            border-radius: 4px; /* Smaller border-radius */
+            cursor: pointer;
+            font-size: 0.85em; /* Smaller font size */
+            margin-left: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .preview-btn:hover {
+            background: var(--accent-yellow-hover); /* Lighter yellow on hover */
+            transform: translateY(-2px);
+        }
+
+        /* Code Indicator */
+        .code-indicator {
+            width: 12px; /* Smaller size */
+            height: 12px; /* Smaller size */
+            border-radius: 50%;
+            background: var(--indicator-red); /* UNCHANGED */
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .code-indicator.correct {
+            background: var(--indicator-green); /* UNCHANGED */
+        }
+
+        /* Final Submit Button */
+        .final-submit-btn {
+            background: var(--accent-yellow); /* Yellow button */
+            color: var(--dark-blue-primary); /* Dark blue text on yellow */
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .final-submit-btn:disabled {
+            background: #bdc3c7; /* Gray for disabled, UNCHANGED */
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .final-submit-btn:hover:not(:disabled) {
+            background: var(--accent-yellow-hover); /* Lighter yellow on hover */
+            transform: scale(1.02);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        /* Password Modal */
+        .password-modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8); /* Darker overlay */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .password-content {
+            background-color: var(--dark-blue-secondary); /* Lighter dark blue for password content */
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 350px; /* Slightly wider */
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4); /* Darker shadow */
+            color: var(--text-white); /* White text */
+        }
+
+        .password-input {
+            width: calc(100% - 20px); /* Account for padding */
+            padding: 12px;
+            margin: 15px 0;
+            border: 2px solid var(--dark-blue-border); /* Border using dark blue variant */
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            background-color: var(--dark-blue-primary); /* Deep dark blue for input background */
+            color: var(--text-white); /* White text for input */
+        }
+
+        .password-btn {
+            background: var(--accent-yellow); /* Yellow button */
+            color: var(--dark-blue-primary); /* Dark blue text on yellow */
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .password-btn.cancel {
+            background: var(--indicator-red); /* UNCHANGED */
+        }
+
+        .password-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Message Modal */
+        .message-modal {
+            display: none;
+            position: fixed;
+            z-index: 1002;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8); /* Darker overlay */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .message-content {
+            background-color: var(--dark-blue-secondary); /* Lighter dark blue for message content */
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4); /* Darker shadow */
+            color: var(--text-white); /* White text */
+        }
+
+        .message-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--accent-yellow); /* Yellow title */
+            margin-bottom: 15px;
+        }
+
+        .message-text {
+            font-size: 1em;
+            color: var(--text-white); /* White text */
+            margin-bottom: 25px;
+        }
+
+        .message-ok-btn {
+            background: var(--accent-yellow); /* Yellow button */
+            color: var(--dark-blue-primary); /* Dark blue text on yellow */
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .message-ok-btn:hover {
+            background: var(--accent-yellow-hover); /* Lighter yellow on hover */
+            transform: scale(1.05);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .subjects-container {
+                grid-template-columns: 1fr; /* Single column on smaller screens */
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .erase-button {
+                position: static; /* Stack button on top */
+                margin-bottom: 20px;
+                width: 100%;
+            }
+
+            .modal-content {
+                margin: 10px; /* Reduce margin on small screens */
+                padding: 20px;
+            }
+
+            .file-row, .code-row {
+                flex-direction: column; /* Stack elements vertically */
+                align-items: flex-start;
+            }
+
+            .file-label, .code-label {
+                width: 100%; /* Full width for labels */
+                min-width: unset;
+            }
+
+            .file-input, .code-input {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .submit-file-btn, .preview-btn {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="erase-button" onclick="showPasswordModal()">ERASE ALL</button>
+            <img src="https://i.imgur.com/M4ZuJbq.png" alt="Logo" class="header-logo">
+            <h1>CLEARANCE 2026</h1>
+            <div class="page-info">Mentari Intercultural School Bintaro Elementary</div>
+        </div>
+
+        <div class="subjects-container">
+            <!-- Art Subject -->
+            <div class="subject-box" id="art-subject">
+                <div class="subject-header">
+                    <div class="subject-title">Art</div>
+                    <div class="subject-indicator" id="art-indicator"></div>
+                </div>
+                <div class="teachers-list">
+                    <div class="teacher-item" id="art-teacher-1">
+                        <div class="teacher-name">Sari Indrawati</div>
+                        <button class="enter-btn" onclick="openTeacherModal('art', 'Sari Indrawati', 0)">Enter</button>
+                    </div>
+                    <div class="teacher-item" id="art-teacher-2">
+                        <div class="teacher-name">Bambang Prasetyo</div>
+                        <button class="enter-btn" onclick="openTeacherModal('art', 'Bambang Prasetyo', 1)">Enter</button>
+                    </div>
+                    <div class="teacher-item" id="art-teacher-3">
+                        <div class="teacher-name">Dewi Sartika</div>
+                        <button class="enter-btn" onclick="openTeacherModal('art', 'Dewi Sartika', 2)">Enter</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- English Subject -->
+            <div class="subject-box" id="english-subject">
+                <div class="subject-header">
+                    <div class="subject-title">English</div>
+                    <div class="subject-indicator" id="english-indicator"></div>
+                </div>
+                <div class="teachers-list">
+                    <div class="teacher-item" id="english-teacher-1">
+                        <div class="teacher-name">Rina Kusuma</div>
+                        <button class="enter-btn" onclick="openTeacherModal('english', 'Rina Kusuma', 0)">Enter</button>
+                    </div>
+                    <div class="teacher-item" id="english-teacher-2">
+                        <div class="teacher-name">Agung Setiawan</div>
+                        <button class="enter-btn" onclick="openTeacherModal('english', 'Agung Setiawan', 1)">Enter</button>
+                    </div>
+                    <div class="teacher-item" id="english-teacher-3">
+                        <div class="teacher-name">Maya Sari</div>
+                        <button class="enter-btn" onclick="openTeacherModal('english', 'Maya Sari', 2)">Enter</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DigiTech Subject -->
+            <div class="subject-box" id="digitech-subject">
+                <div class="subject-header">
+                    <div class="subject-title">DigiTech</div>
+                    <div class="subject-indicator" id="digitech-indicator"></div>
+                </div>
+                <div class="teachers-list">
+                    <div class="teacher-item" id="digitech-teacher-1">
+                        <div class="teacher-name">Rudi Hartono</div>
+                        <button class="enter-btn" onclick="openTeacherModal('digitech', 'Rudi Hartono', 0)">Enter</button>
+                    </div>
+                    <div class="teacher-item" id="digitech-teacher-2">
+                        <div class="teacher-name">Lina Wijaya</div>
+                        <button class="enter-btn" onclick="openTeacherModal('digitech', 'Lina Wijaya', 1)">Enter</button>
+                    </div>
+                    <div class="teacher-item" id="digitech-teacher-3">
+                        <div class="teacher-name">Hendra Gunawan</div>
+                        <button class="enter-btn" onclick="openTeacherModal('digitech', 'Hendra Gunawan', 2)">Enter</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Submission Modal -->
+    <div id="teacherModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Teacher Submission</div>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+
+            <div class="submission-section">
+                <div class="section-title">File Submissions</div>
+                
+                <div class="file-submission">
+                    <div class="file-row">
+                        <div class="file-label">Lesson Modules:</div>
+                        <input type="url" class="file-input" id="lessonModules" placeholder="Paste Google Drive link">
+                        <button class="submit-file-btn" onclick="submitFile('lessonModules')">Submit</button>
+                        <div class="file-indicator" id="lessonModules-indicator"></div>
+                        <button class="preview-btn" onclick="previewFile('lessonModules')">Preview</button>
+                    </div>
+                </div>
+
+                <div class="file-submission">
+                    <div class="file-row">
+                        <div class="file-label">Budget Plans:</div>
+                        <input type="url" class="file-input" id="budgetPlans" placeholder="Paste Google Drive link">
+                        <button class="submit-file-btn" onclick="submitFile('budgetPlans')">Submit</button>
+                        <div class="file-indicator" id="budgetPlans-indicator"></div>
+                        <button class="preview-btn" onclick="previewFile('budgetPlans')">Preview</button>
+                    </div>
+                </div>
+
+                <div class="file-submission">
+                    <div class="file-row">
+                        <div class="file-label">Class Actions:</div>
+                        <input type="url" class="file-input" id="classActions" placeholder="Paste Google Drive link">
+                        <button class="submit-file-btn" onclick="submitFile('classActions')">Submit</button>
+                        <div class="file-indicator" id="classActions-indicator"></div>
+                        <button class="preview-btn" onclick="previewFile('classActions')">Preview</button>
+                    </div>
+                </div>
+
+                <div class="file-submission">
+                    <div class="file-row">
+                        <div class="file-label">Area Report:</div>
+                        <input type="url" class="file-input" id="areaReport" placeholder="Paste Google Drive link">
+                        <button class="submit-file-btn" onclick="submitFile('areaReport')">Submit</button>
+                        <div class="file-indicator" id="areaReport-indicator"></div>
+                        <button class="preview-btn" onclick="previewFile('areaReport')">Preview</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="codes-section">
+                <div class="section-title">Secret Codes</div>
+                
+                <div class="code-row">
+                    <div class="code-label">Library:</div>
+                    <input type="text" class="code-input" id="libraryCode" placeholder="Enter code" onchange="checkCode('libraryCode', '123')">
+                    <div class="code-indicator" id="libraryCode-indicator"></div>
+                </div>
+
+                <div class="code-row">
+                    <div class="code-label">Annual Book:</div>
+                    <input type="text" class="code-input" id="annualBookCode" placeholder="Enter code" onchange="checkCode('annualBookCode', '456')">
+                    <div class="code-indicator" id="annualBookCode-indicator"></div>
+                </div>
+
+                <div class="code-row">
+                    <div class="code-label">IC/ASA:</div>
+                    <input type="text" class="code-input" id="icAsaCode" placeholder="Enter code" onchange="checkCode('icAsaCode', '789')">
+                    <div class="code-indicator" id="icAsaCode-indicator"></div>
+                </div>
+            </div>
+
+            <button class="final-submit-btn" id="finalSubmitBtn" onclick="finalSubmit()" disabled>
+                Complete Submission
+            </button>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="password-modal">
+        <div class="password-content">
+            <h3>Enter Password to Erase All Data</h3>
+            <input type="password" class="password-input" id="passwordInput" placeholder="Enter password">
+            <div>
+                <button class="password-btn" onclick="confirmErase()">Confirm</button>
+                <button class="password-btn cancel" onclick="closePasswordModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div id="messageModal" class="message-modal">
+        <div class="message-content">
+            <div class="message-title" id="messageTitle"></div>
+            <div class="message-text" id="messageText"></div>
+            <button class="message-ok-btn" id="messageOkBtn">OK</button>
+        </div>
+    </div>
+
+    <script type="module">
+        // Define a default Firebase configuration for use outside the Canvas environment
+        // **IMPORTANT**: Replace these with your actual Firebase project credentials
+        // if you intend to run this outside of the Canvas environment and connect to your Firebase project.
+        const defaultFirebaseConfig = {
+            apiKey: "AIzaSyCCHW6BGoBCh8mv9abhL3py7RuCCFEg_N8",
+            authDomain: "clearance-26b.firebaseapp.com",
+            projectId: "clearance-26b",
+            storageBucket: "clearance-26b.firebasestorage.app",
+            messagingSenderId: "499419524486",
+            appId: "1:499419524486:web:c6251eed1aac4b80859007",
+            measurementId: "G-2F943SR4NS"
+        };
+
+        // Firebase configuration and imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables provided by the Canvas environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        // Use the Canvas-provided config if available, otherwise use the defaultFirebaseConfig
+        const firebaseConfig = typeof __firebase_config !== 'undefined' && Object.keys(JSON.parse(__firebase_config)).length > 0
+            ? JSON.parse(__firebase_config)
+            : defaultFirebaseConfig;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        let userId = null; // Will be set after authentication
+        let isAuthReady = false; // Flag to ensure auth is ready before Firestore ops
+
+        // Authenticate user
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                userId = user.uid;
+                console.log("Authenticated as:", userId);
+            } else {
+                // Sign in anonymously if no user is found and no custom token is provided
+                try {
+                    if (initialAuthToken) {
+                        await signInWithCustomToken(auth, initialAuthToken);
+                        userId = auth.currentUser.uid;
+                        console.log("Signed in with custom token:", userId);
+                    } else {
+                        const anonymousUser = await signInAnonymously(auth);
+                        userId = anonymousUser.user.uid;
+                        console.log("Signed in anonymously:", userId);
+                    }
+                } catch (error) {
+                    console.error("Firebase authentication error:", error);
+                    showMessage("Authentication Error", "Failed to authenticate with Firebase. Please try refreshing the page.");
+                }
+            }
+            isAuthReady = true;
+            // Load data only after authentication is ready
+            await loadAllData();
+        });
+
+        // Global state for current modal context
+        let currentSubject = '';
+        let currentTeacher = '';
+        let currentTeacherIndex = 0;
+
+        // Make functions available globally for HTML event handlers
+        window.openTeacherModal = openTeacherModal;
+        window.closeModal = closeModal;
+        window.submitFile = submitFile;
+        window.previewFile = previewFile;
+        window.checkCode = checkCode;
+        window.finalSubmit = finalSubmit;
+        window.showPasswordModal = showPasswordModal;
+        window.closePasswordModal = closePasswordModal;
+        window.confirmErase = confirmErase;
+        // window.summarizeContent = summarizeContent; // Removed this line completely
+
+        // Ensure all modals are hidden on page load to prevent lingering states
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('teacherModal').style.display = 'none';
+            document.getElementById('passwordModal').style.display = 'none';
+            document.getElementById('messageModal').style.display = 'none';
+
+            // Attach event listener for the message OK button
+            const messageOkButton = document.getElementById('messageOkBtn');
+            if (messageOkButton) {
+                messageOkButton.addEventListener('click', hideMessage);
+            }
+        });
+
+        /**
+         * Displays a custom message modal.
+         * @param {string} title - The title of the message.
+         * @param {string} message - The content of the message.
+         */
+        function showMessage(title, message) {
+            document.getElementById('messageTitle').textContent = title;
+            document.getElementById('messageText').textContent = message;
+            document.getElementById('messageModal').style.display = 'flex'; // Use flex to center
+        }
+
+        /**
+         * Hides the custom message modal.
+         */
+        function hideMessage() {
+            document.getElementById('messageModal').style.display = 'none';
+        }
+
+        /**
+         * Loads all submission data from Firestore and updates the UI.
+         */
+        async function loadAllData() {
+            if (!isAuthReady || !userId) {
+                console.warn("Authentication not ready or userId not available. Skipping data load.");
+                return;
+            }
+
+            const subjects = ['art', 'english', 'digitech'];
+            const teachers = [
+                ['Sari Indrawati', 'Bambang Prasetyo', 'Dewi Sartika'],
+                ['Rina Kusuma', 'Agung Setiawan', 'Maya Sari'],
+                ['Rudi Hartono', 'Lina Wijaya', 'Hendra Gunawan']
+            ];
+
+            for (let i = 0; i < subjects.length; i++) {
+                const subject = subjects[i];
+                for (let j = 0; j < teachers[i].length; j++) {
+                    const teacher = teachers[i][j];
+                    try {
+                        // Corrected Firestore document path
+                        const docRef = doc(db, `artifacts/${appId}/users/${userId}/submissions`, `${subject}_${teacher.replace(/\s+/g, '_')}`);
+                        const docSnap = await getDoc(docRef);
+
+                        if (docSnap.exists()) {
+                            const data = docSnap.data();
+                            if (data.completed) {
+                                document.getElementById(`${subject}-teacher-${j + 1}`).classList.add('complete');
+                            }
+                        }
+                    } catch (error) {
+                        console.error(`Error loading data for ${subject} - ${teacher}:`, error);
+                    }
+                }
+                updateSubjectStatus(subject);
+            }
+        }
+
+        /**
+         * Opens the teacher submission modal, resets the form, and loads existing data.
+         * @param {string} subject - The subject name (e.g., 'art').
+         * @param {string} teacher - The teacher's name (e.g., 'Sari Indrawati').
+         * @param {number} teacherIndex - The index of the teacher within their subject's list.
+         */
+        async function openTeacherModal(subject, teacher, teacherIndex) {
+            currentSubject = subject;
+            currentTeacher = teacher;
+            currentTeacherIndex = teacherIndex;
+
+            document.getElementById('modalTitle').textContent = `${teacher}'s Submission - ${subject}`;
+            document.getElementById('teacherModal').style.display = 'flex'; // Use flex to center
+
+            // Reset all file inputs and indicators
+            const fileInputs = ['lessonModules', 'budgetPlans', 'classActions', 'areaReport'];
+            fileInputs.forEach(id => {
+                document.getElementById(id).value = '';
+                document.getElementById(`${id}-indicator`).classList.remove('uploaded');
+            });
+
+            // Reset all code inputs and indicators
+            const codeInputs = ['libraryCode', 'annualBookCode', 'icAsaCode'];
+            codeInputs.forEach(id => {
+                document.getElementById(id).value = '';
+                document.getElementById(`${id}-indicator`).classList.remove('correct');
+            });
+
+            // Load existing data for this teacher
+            if (!isAuthReady || !userId) {
+                console.warn("Authentication not ready or userId not available. Cannot load teacher data.");
+                showMessage("Authentication Required", "Please wait for authentication to complete before accessing teacher data.");
+                return;
+            }
+
+            try {
+                const docRef = doc(db, `artifacts/${appId}/users/${userId}/submissions`, `${currentSubject}_${currentTeacher.replace(/\s+/g, '_')}`);
+                const docSnap = await getDoc(docRef);
+
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    fileInputs.forEach(id => {
+                        if (data[id]) {
+                            document.getElementById(id).value = data[id];
+                            document.getElementById(`${id}-indicator`).classList.add('uploaded');
+                        }
+                    });
+                    codeInputs.forEach(id => {
+                        if (data[id] === true) { // Codes are stored as boolean true if correct
+                            document.getElementById(id).value = '******'; // Mask correct code
+                            document.getElementById(id).disabled = true; // Disable input once correct
+                            document.getElementById(`${id}-indicator`).classList.add('correct');
+                        }
+                    });
+                }
+            } catch (error) {
+                console.error("Error loading teacher data:", error);
+                showMessage("Error", "Failed to load teacher data. Please try again.");
+            }
+            updateFinalSubmitButton();
+        }
+
+        /**
+         * Closes the teacher submission modal.
+         */
+        function closeModal() {
+            document.getElementById('teacherModal').style.display = 'none';
+        }
+
+        /**
+         * Submits a file link to Firestore.
+         * @param {string} fileId - The ID of the file input (e.g., 'lessonModules').
+         */
+        async function submitFile(fileId) {
+            if (!isAuthReady || !userId) {
+                console.warn("Authentication not ready or userId not available. Cannot submit file.");
+                showMessage("Authentication Required", "Please wait for authentication to complete before submitting files.");
+                return;
+            }
+
+            const inputElement = document.getElementById(fileId);
+            const indicatorElement = document.getElementById(`${fileId}-indicator`);
+            const fileLink = inputElement.value.trim();
+
+            if (fileLink) {
+                try {
+                    const docRef = doc(db, `artifacts/${appId}/users/${userId}/submissions`, `${currentSubject}_${currentTeacher.replace(/\s+/g, '_')}`);
+                    await setDoc(docRef, { [fileId]: fileLink }, { merge: true });
+                    indicatorElement.classList.add('uploaded');
+                    showMessage("Success", `${fileId.replace(/([A-Z])/g, ' $1').trim()} submitted successfully!`);
+                } catch (error) {
+                    console.error("Error submitting file:", error);
+                    showMessage("Error", `Failed to submit ${fileId.replace(/([A-Z])/g, ' $1').trim()}. Please try again.`);
+                }
+            } else {
+                showMessage("Input Required", "Please paste a Google Drive link before submitting.");
+                indicatorElement.classList.remove('uploaded');
+            }
+            updateFinalSubmitButton();
+        }
+
+        /**
+         * Previews a submitted file link.
+         * @param {string} fileId - The ID of the file input.
+         */
+        function previewFile(fileId) {
+            const inputElement = document.getElementById(fileId);
+            const fileLink = inputElement.value.trim();
+            if (fileLink) {
+                window.open(fileLink, '_blank');
+            } else {
+                showMessage("No Link", "No link has been submitted for this file yet.");
+            }
+        }
+
+        /**
+         * Checks if a secret code is correct and updates its status.
+         * @param {string} codeId - The ID of the code input (e.g., 'libraryCode').
+         * @param {string} correctCode - The correct code to check against.
+         */
+        async function checkCode(codeId, correctCode) {
+            if (!isAuthReady || !userId) {
+                console.warn("Authentication not ready or userId not available. Cannot check code.");
+                showMessage("Authentication Required", "Please wait for authentication to complete before checking codes.");
+                return;
+            }
+
+            const inputElement = document.getElementById(codeId);
+            const indicatorElement = document.getElementById(`${codeId}-indicator`);
+            const enteredCode = inputElement.value.trim();
+
+            if (enteredCode === correctCode) {
+                try {
+                    const docRef = doc(db, `artifacts/${appId}/users/${userId}/submissions`, `${currentSubject}_${currentTeacher.replace(/\s+/g, '_')}`);
+                    await setDoc(docRef, { [codeId]: true }, { merge: true }); // Store as boolean true
+                    indicatorElement.classList.add('correct');
+                    inputElement.disabled = true; // Disable input once correct
+                    showMessage("Success", "Code accepted!");
+                } catch (error) {
+                    console.error("Error saving code status:", error);
+                    showMessage("Error", "Failed to save code status. Please try again.");
+                }
+            } else {
+                indicatorElement.classList.remove('correct');
+                showMessage("Incorrect Code", "The code you entered is incorrect. Please try again.");
+            }
+            updateFinalSubmitButton();
+        }
+
+        /**
+         * Updates the status of the subject box (incomplete, partial, complete).
+         * @param {string} subject - The subject name.
+         */
+        async function updateSubjectStatus(subject) {
+            if (!isAuthReady || !userId) {
+                console.warn("Authentication not ready or userId not available. Cannot update subject status.");
+                return;
+            }
+
+            const subjectBox = document.getElementById(`${subject}-subject`);
+            const subjectIndicator = document.getElementById(`${subject}-indicator`);
+            const teachersInSubject = Array.from(subjectBox.querySelectorAll('.teacher-item'));
+
+            let completedTeachers = 0;
+            for (const teacherItem of teachersInSubject) {
+                const teacherName = teacherItem.querySelector('.teacher-name').textContent;
+                try {
+                    const docRef = doc(db, `artifacts/${appId}/users/${userId}/submissions`, `${subject}_${teacherName.replace(/\s+/g, '_')}`);
+                    const docSnap = await getDoc(docRef);
+                    if (docSnap.exists() && docSnap.data().completed) {
+                        completedTeachers++;
+                    }
+                } catch (error) {
+                    console.error(`Error checking teacher status for ${teacherName}:`, error);
+                }
+            }
+
+            subjectBox.classList.remove('partial', 'complete');
+            subjectIndicator.classList.remove('partial', 'complete');
+
+            if (completedTeachers === teachersInSubject.length) {
+                subjectBox.classList.add('complete');
+                subjectIndicator.classList.add('complete');
+            } else if (completedTeachers > 0) {
+                subjectBox.classList.add('partial');
+                subjectIndicator.classList.add('partial');
+            }
+        }
+
+        /**
+         * Checks if all submissions and codes for the current teacher are complete.
+         * Enables/disables the final submit button.
+         */
+        async function updateFinalSubmitButton() {
+            if (!isAuthReady || !userId) {
+                console.warn("Authentication not ready or userId not available. Cannot update final submit button.");
+                return;
+            }
+
+            const finalSubmitBtn = document.getElementById('finalSubmitBtn');
+            let allComplete = true;
+
+            const fileInputs = ['lessonModules', 'budgetPlans', 'classActions', 'areaReport'];
+            fileInputs.forEach(id => {
+                if (!document.getElementById(`${id}-indicator`).classList.contains('uploaded')) {
+                    allComplete = false;
+                }
+            });
+
+            const codeInputs = ['libraryCode', 'annualBookCode', 'icAsaCode'];
+            codeInputs.forEach(id => {
+                if (!document.getElementById(`${id}-indicator`).classList.contains('correct')) {
+                    allComplete = false;
+                }
+            });
+
+            finalSubmitBtn.disabled = !allComplete;
+        }
+
+        /**
+         * Handles the final submission for a teacher.
+         */
+        async function finalSubmit() {
+            if (!isAuthReady || !userId) {
+                console.warn("Authentication not ready or userId not available. Cannot finalize submission.");
+                showMessage("Authentication Required", "Please wait for authentication to complete before finalizing submission.");
+                return;
+            }
+
+            try {
+                const docRef = doc(db, `artifacts/${appId}/users/${userId}/submissions`, `${currentSubject}_${currentTeacher.replace(/\s+/g, '_')}`);
+                await setDoc(docRef, { completed: true }, { merge: true });
+
+                document.getElementById(`${currentSubject}-teacher-${currentTeacherIndex + 1}`).classList.add('complete');
+                showMessage("Submission Complete", `${currentTeacher}'s submission for ${currentSubject} is now complete!`);
+                closeModal();
+                updateSubjectStatus(currentSubject); // Update subject status after teacher completion
+            } catch (error) {
+                console.error("Error finalizing submission:", error);
+                showMessage("Error", "Failed to finalize submission. Please try again.");
+            }
+        }
+
+        /**
+         * Shows the password modal for erasing all data.
+         */
+        function showPasswordModal() {
+            document.getElementById('passwordModal').style.display = 'flex';
+            document.getElementById('passwordInput').value = ''; // Clear input
+        }
+
+        /**
+         * Closes the password modal.
+         */
+        function closePasswordModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+        }
+
+        /**
+         * Confirms the erase action with a password.
+         */
+        async function confirmErase() {
+            const password = document.getElementById('passwordInput').value;
+            // For demonstration, a simple hardcoded password.
+            // In a real application, this would involve secure server-side validation.
+            const correctPassword = 'admin123';
+
+            if (password === correctPassword) {
+                closePasswordModal();
+                showMessage("Confirm Erase", "Are you sure you want to erase ALL data? This action cannot be undone.", true); // Pass true to indicate a confirmation message
+                document.getElementById('messageOkBtn').onclick = async () => {
+                    hideMessage();
+                    await eraseAllData();
+                };
+            } else {
+                showMessage("Incorrect Password", "The password you entered is incorrect.");
+            }
+        }
+
+        /**
+         * Erases all user data from Firestore.
+         */
+        async function eraseAllData() {
+            if (!isAuthReady || !userId) {
+                console.warn("Authentication not ready or userId not available. Cannot erase data.");
+                showMessage("Authentication Required", "Please wait for authentication to complete before erasing data.");
+                return;
+            }
+
+            try {
+                const submissionsRef = collection(db, `artifacts/${appId}/users/${userId}/submissions`);
+                const querySnapshot = await getDocs(submissionsRef);
+
+                const deletePromises = [];
+                querySnapshot.forEach((doc) => {
+                    deletePromises.push(deleteDoc(doc.ref));
+                });
+                await Promise.all(deletePromises);
+
+                // Reset UI
+                const subjects = ['art', 'english', 'digitech'];
+                const teachers = [
+                    ['Sari Indrawati', 'Bambang Prasetyo', 'Dewi Sartika'],
+                    ['Rina Kusuma', 'Agung Setiawan', 'Maya Sari'],
+                    ['Rudi Hartono', 'Lina Wijaya', 'Hendra Gunawan']
+                ];
+
+                for (let i = 0; i < subjects.length; i++) {
+                    const subject = subjects[i];
+                    document.getElementById(`${subject}-subject`).classList.remove('partial', 'complete');
+                    document.getElementById(`${subject}-indicator`).classList.remove('partial', 'complete');
+                    for (let j = 0; j < teachers[i].length; j++) {
+                        document.getElementById(`${subject}-teacher-${j + 1}`).classList.remove('complete');
+                    }
+                }
+
+                showMessage("Data Erased", "All your data has been successfully erased.");
+            } catch (error) {
+                console.error("Error erasing all data:", error);
+                showMessage("Error", "Failed to erase all data. Please try again.");
+            }
+        }
+    </script>
+</body>
+</html>
